@@ -1,0 +1,121 @@
+import java.util.Scanner;
+
+/*
+ * Program Name: Baby Sleep Monitor
+ * Purpose:
+ * This program helps a parent track a baby's sleep sessions for a day.
+ * The user enters how many sleep sessions occurred and the length of each session in hours.
+ * The program calculates total sleep, average session length, and the longest sleep session.
+ * It also displays a warning if total sleep is below 12 hours.
+ */
+
+public class BabySleepMonitor {
+
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("==================================");
+        System.out.println("        Baby Sleep Monitor        ");
+        System.out.println("==================================");
+
+        // Get number of sleep sessions (must be > 0)
+        int sessionsCount = readPositiveInt(scanner,
+                "Enter the number of sleep sessions in the last 24 hours: ");
+
+        double totalSleep = 0.0;
+        double longestSession = 0.0;
+
+        // Collect each session's sleep hours
+        for (int i = 1; i <= sessionsCount; i++) {
+
+            double sessionHours = readNonNegativeDouble(scanner,
+                    "Enter hours slept for session " + i + ": ");
+
+            // Add to total
+            totalSleep += sessionHours;
+
+            // Track longest session
+            if (sessionHours > longestSession) {
+                longestSession = sessionHours;
+            }
+        }
+
+        // Calculate average sleep per session
+        double averageSleep = totalSleep / sessionsCount;
+
+        // Display results
+        System.out.println("\n--- Daily Sleep Summary ---");
+        System.out.println("Total Sessions: " + sessionsCount);
+        System.out.println("Total Sleep Hours: " + totalSleep);
+        System.out.println("Average Hours Per Session: " + averageSleep);
+        System.out.println("Longest Sleep Session: " + longestSession);
+
+        // Display health message based on 12-hour goal
+        if (totalSleep < 12) {
+            System.out.println("Warning: Total sleep is below the 12-hour goal.");
+        } else {
+            System.out.println("Great: Total sleep meets the 12-hour goal.");
+        }
+
+        System.out.println("\nThank you for using Baby Sleep Monitor!");
+        scanner.close();
+    }
+
+    /*
+     * Reads an integer from the user that must be greater than 0.
+     * This prevents divide-by-zero errors and ensures meaningful session counts.
+     */
+    public static int readPositiveInt(Scanner scanner, String prompt) {
+        int value;
+
+        while (true) {
+            System.out.print(prompt);
+
+            // Validate that the next input is an integer
+            if (!scanner.hasNextInt()) {
+                System.out.println("Invalid input. Please enter a whole number.");
+                scanner.nextLine(); // Clear invalid input
+                continue;
+            }
+
+            value = scanner.nextInt();
+            scanner.nextLine(); // Consume leftover newline
+
+            if (value <= 0) {
+                System.out.println("Number must be greater than 0.");
+            } else {
+                return value;
+            }
+        }
+    }
+
+    /*
+     * Reads a double from the user that must be 0 or greater.
+     * This prevents negative sleep time (which is not realistic).
+     */
+    public static double readNonNegativeDouble(Scanner scanner, String prompt) {
+        double value;
+
+        while (true) {
+            System.out.print(prompt);
+
+            // Validate that the next input is a number
+            if (!scanner.hasNextDouble()) {
+                System.out.println("Invalid input. Please enter a number (example: 2.5).");
+                scanner.nextLine(); // Clear invalid input
+                continue;
+            }
+
+            value = scanner.nextDouble();
+            scanner.nextLine(); // Consume leftover newline
+
+            if (value < 0) {
+                System.out.println("Hours cannot be negative.");
+            } else {
+                return value;
+            }
+        }
+    }
+}
+
